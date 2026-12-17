@@ -1,0 +1,49 @@
+name: Build The Caged Soul Addon
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "The_Caged_Soul_BP/**"
+      - "The_Caged_Soul_RP/**"
+      - ".github/workflows/build-addon.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate pack manifests
+        run: |
+          python - <<'PY'
+          import json
+          for path in ["The_Caged_Soul_BP/manifest.json", "The_Caged_Soul_RP/manifest.json"]:
+              with open(path, encoding="utf-8") as f:
+                  data = json.load(f)
+              assert data.get("format_version") == 2, path
+              assert data.get("header", {}).get("uuid"), path
+              print("Validated", path)
+          PY
+      - name: Package mcaddon
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          output = Path("The_Caged_Soul_Alpha.mcaddon")
+          packs = [Path("The_Caged_Soul_BP"), Path("The_Caged_Soul_RP")]
+          with ZipFile(output, "w", ZIP_DEFLATED) as archive:
+              for pack in packs:
+                  for file in pack.rglob("*"):
+                      if file.is_file():
+                          archive.write(file, file.relative_to(pack.parent))
+          print(f"Created {output} ({output.stat().st_size} bytes)")
+          PY
+      - name: Upload addon
+        uses: actions/upload-artifact@v4
+        with:
+          name: The-Caged-Soul-mcaddon
+          path: The_Caged_Soul_Alpha.mcaddon
+          if-no-files-found: error
+          retention-days: 30
