@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "The Caged Soul - Behavior",
+    "description": "Story systems, illusion NPC logic and mythical quests.",
+    "uuid": "98e6c8ec-9e79-4e43-90f1-c7887928c928",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9b9a52e3-6543-4d25-abb7-e479b00dd31c",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "5b48dee8-5182-4824-b0d6-54de87bbae88",
+      "version": [
+        0,
+        1,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "uuid": "ac39f09f-2716-47b8-85b7-f3581733351f",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
