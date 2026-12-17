@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "The Caged Soul - Resources",
+    "description": "Visual and audio assets for The Caged Soul.",
+    "uuid": "ac39f09f-2716-47b8-85b7-f3581733351f",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9960d4d3-f0ee-431d-a614-328133fd98f9",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
