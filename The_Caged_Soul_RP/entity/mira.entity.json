@@ -3,22 +3,13 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "tcs:mira",
-      "materials": {
-        "default": "entity_alphatest"
-      },
-      "textures": {
-        "default": "textures/entity/mira_test"
-      },
-      "geometry": {
-        "default": "geometry.tcs_mira_test"
-      },
-      "render_controllers": [
-        "controller.render.tcs_mira"
-      ],
-      "spawn_egg": {
-        "base_color": "#30233D",
-        "overlay_color": "#B89ABF"
-      }
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/mira_test" },
+      "geometry": { "default": "geometry.tcs_mira_test" },
+      "animations": { "idle": "animation.tcs_mira.idle" },
+      "scripts": { "animate": ["idle"] },
+      "render_controllers": ["controller.render.tcs_mira"],
+      "spawn_egg": { "base_color": "#30233D", "overlay_color": "#B89ABF" }
     }
   }
 }
