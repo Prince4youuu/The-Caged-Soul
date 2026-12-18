@@ -1,5 +1,4 @@
 name: Build The Caged Soul Addon
-
 on:
   workflow_dispatch:
   push:
@@ -8,42 +7,72 @@ on:
       - "The_Caged_Soul_BP/**"
       - "The_Caged_Soul_RP/**"
       - ".github/workflows/build-addon.yml"
-
 jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Validate pack manifests
+      - uses: actions/checkout@v4
+      - name: Generate Mira texture and validate packs
+        run: |
+          python - <<'PY'
+          import json, struct, zlib
+          from pathlib import Path
+          for p in ("The_Caged_Soul_BP/manifest.json", "The_Caged_Soul_RP/manifest.json"):
+              data=json.loads(Path(p).read_text())
+              assert data["format_version"] == 2 and data["header"]["uuid"]
+          # Create a valid 64x64 RGBA PNG with a stylized dark-purple-haired villager palette.
+          w=h=64
+          pixels=[]
+          for y in range(h):
+              for x in range(w):
+                  # base clothing / skin / hair blocks for a simple humanoid UV atlas
+                  if y < 16:
+                      c=(48,31,55,255) if 4 <= x < 60 else (0,0,0,0)
+                  elif y < 32:
+                      c=(191,151,164,255) if 16 <= x < 48 else (88,55,91,255)
+                  elif y < 48:
+                      c=(73,49,82,255) if x < 32 else (128,91,111,255)
+                  else:
+                      c=(43,37,58,255) if x < 32 else (98,73,92,255)
+                  # soft highlights
+                  if 20 <= x < 44 and 5 <= y < 13: c=(68,43,76,255)
+                  pixels.append(bytes(c))
+          raw=b"".join(b"\\x00"+b"".join(pixels[y*w:(y+1)*w]) for y in range(h))
+          def chunk(t,d): return struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff)
+          png=b"\\x89PNG\\r\\n\\x1a\\n"+chunk(b"IHDR",struct.pack(">2I5B",w,h,8,6,0,0,0))+chunk(b"IDAT",zlib.compress(raw))+chunk(b"IEND",b"")
+          out=Path("The_Caged_Soul_RP/textures/entity/mira_test.png")
+          out.parent.mkdir(parents=True,exist_ok=True); out.write_bytes(png)
+          print("Generated",out)
+          PY
+      - name: Validate JSON assets
         run: |
           python - <<'PY'
           import json
-          for path in ["The_Caged_Soul_BP/manifest.json", "The_Caged_Soul_RP/manifest.json"]:
-              with open(path, encoding="utf-8") as f:
-                  data = json.load(f)
-              assert data.get("format_version") == 2, path
-              assert data.get("header", {}).get("uuid"), path
-              print("Validated", path)
+          from pathlib import Path
+          for root in ("The_Caged_Soul_BP","The_Caged_Soul_RP"):
+              for p in Path(root).rglob("*.json"):
+                  json.loads(p.read_text(encoding="utf-8"))
+                  print("OK",p)
           PY
       - name: Package mcaddon
         run: |
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile, ZIP_DEFLATED
-          output = Path("The_Caged_Soul_Alpha.mcaddon")
-          packs = [Path("The_Caged_Soul_BP"), Path("The_Caged_Soul_RP")]
-          with ZipFile(output, "w", ZIP_DEFLATED) as archive:
-              for pack in packs:
-                  for file in pack.rglob("*"):
-                      if file.is_file():
-                          archive.write(file, file.relative_to(pack.parent))
-          print(f"Created {output} ({output.stat().st_size} bytes)")
+          output=Path("The_Caged_Soul_Chapter1_Alpha.mcaddon")
+          with ZipFile(output,"w",ZIP_DEFLATED) as z:
+              for root in (Path("The_Caged_Soul_BP"),Path("The_Caged_Soul_RP")):
+                  for f in root.rglob("*"):
+                      if f.is_file(): z.write(f,f.relative_to(root.parent))
+          with ZipFile(output) as z:
+              names=z.namelist()
+              assert "The_Caged_Soul_BP/manifest.json" in names
+              assert "The_Caged_Soul_RP/manifest.json" in names
+          print("Built",output,output.stat().st_size,"bytes")
           PY
-      - name: Upload addon
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: The-Caged-Soul-mcaddon
-          path: The_Caged_Soul_Alpha.mcaddon
+          name: The-Caged-Soul-Chapter1-Alpha-mcaddon
+          path: The_Caged_Soul_Chapter1_Alpha.mcaddon
           if-no-files-found: error
           retention-days: 30
