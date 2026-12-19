@@ -2,6 +2,7 @@
 #include <pl/ModMenu.hpp>
 #include <array>
 #include <vector>
+#include <span>
 namespace pocketphone {
 namespace {
 constexpr std::string_view ID="pocketphone";
@@ -15,7 +16,7 @@ bool PocketPhone::load(){
  pl::modmenu::ModuleBuilder("pocketphone","PocketPhone")
   .description("Minecraft-style virtual phone HUD. Apps are simulated as in-game web panels.")
   .modId(std::string(ID)).defaultEnabled(true)
-  .onToggle([this](std::string_view,bool value){mEnabled=value;if(!value){mOpen=false;pl::modmenu::submitDrawCommands(ID,{});}else draw();})
+  .onToggle([this](std::string_view,bool value){mEnabled=value;if(!value){mOpen=false;pl::modmenu::submitDrawCommands(ID,std::span<const pl::modmenu::DrawCommand>{});}else draw();})
   .config("show_status","Show status bar",pl::modmenu::ConfigType::Toggle,"true")
   .registerModule();
  registerControls();
