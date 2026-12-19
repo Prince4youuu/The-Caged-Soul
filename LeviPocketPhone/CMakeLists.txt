@@ -13,6 +13,12 @@ set(FMT_DOC OFF CACHE BOOL "" FORCE)
 set(FMT_TEST OFF CACHE BOOL "" FORCE)
 set(FMT_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(preloader_android nlohmann_json boost_pfr magic_enum fmt)
+
+# The preloader SDK source is the repository root (not cmake/preloader-sdk).
+# Build its runtime target so NativeMod::current() and lifecycle symbols resolve.
+if(NOT TARGET preloader)
+    add_subdirectory("${preloader_android_SOURCE_DIR}" "${CMAKE_BINARY_DIR}/_preloader_android")
+endif()
 FetchContent_GetProperties(preloader_android)
 add_library(levi_pocketphone SHARED src/main.cpp src/PocketPhone.cpp)
 target_include_directories(levi_pocketphone PRIVATE src "${preloader_android_SOURCE_DIR}/include")
