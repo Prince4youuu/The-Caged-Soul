@@ -6,8 +6,12 @@
       "materials": { "default": "entity_alphatest" },
       "textures": { "default": "textures/entity/mira_test" },
       "geometry": { "default": "geometry.tcs_mira_test" },
-      "animations": { "idle": "animation.tcs_mira.idle" },
-      "scripts": { "animate": ["idle"] },
+      "animations": {
+        "movement": "controller.animation.tcs_mira.movement",
+        "idle": "animation.tcs_mira.idle",
+        "walk": "animation.tcs_mira.walk"
+      },
+      "scripts": { "animate": ["movement"] },
       "render_controllers": ["controller.render.tcs_mira"],
       "spawn_egg": { "base_color": "#30233D", "overlay_color": "#B89ABF" }
     }
