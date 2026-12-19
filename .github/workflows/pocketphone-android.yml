@@ -5,6 +5,10 @@ on:
     paths:
       - "PocketPhone/**"
       - ".github/workflows/pocketphone-android.yml"
+  pull_request:
+    paths:
+      - "PocketPhone/**"
+      - ".github/workflows/pocketphone-android.yml"
   workflow_dispatch:
 jobs:
   build:
