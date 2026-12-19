@@ -1,0 +1,9 @@
+{
+ "type":"preload-native",
+ "name":"PocketPhone",
+ "author":"Prince",
+ "version":"0.1.0",
+ "entry":"liblevi_pocketphone.so",
+ "icon":"icon.svg",
+ "minecraft_versions":["1.21.*","1.26.*"]
+}

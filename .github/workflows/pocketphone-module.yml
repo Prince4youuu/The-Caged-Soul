@@ -1,0 +1,29 @@
+name: PocketPhone LeviLauncher module
+on:
+  push:
+    branches: ["feature/pocketphone"]
+    paths: ["LeviPocketPhone/**",".github/workflows/pocketphone-module.yml"]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install NDK and tools
+        run: |
+          sdkmanager "platforms;android-28" "ndk;28.2.13676358"
+          sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Build ARM64 module
+        run: |
+          cmake -S LeviPocketPhone -B build-pocketphone -G Ninja \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/28.2.13676358/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_shared
+          cmake --build build-pocketphone --target levi_package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PocketPhone-levipack-arm64
+          path: build-pocketphone/*.levipack
+          if-no-files-found: error

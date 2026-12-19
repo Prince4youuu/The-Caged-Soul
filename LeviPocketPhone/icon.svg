@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#153d32"/><stop offset="1" stop-color="#071b20"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#9af2bd"/><stop offset="1" stop-color="#2c9c75"/></linearGradient></defs>
+<rect width="256" height="256" rx="48" fill="url(#bg)"/>
+<circle cx="204" cy="51" r="24" fill="#c4ff80" opacity=".9"/>
+<rect x="63" y="22" width="130" height="212" rx="24" fill="#101820" stroke="#d6f6df" stroke-width="8"/>
+<rect x="74" y="43" width="108" height="166" rx="12" fill="url(#screen)"/>
+<path d="M74 133h108v76H74z" fill="#397f54"/>
+<path d="M74 151l22-20 17 13 22-25 19 18 28-24v96H74z" fill="#245d42"/>
+<path d="M74 171l25-20 17 13 20-18 22 18 24-13v58H74z" fill="#17452f"/>
+<rect x="111" y="29" width="34" height="5" rx="3" fill="#b8c7c5"/>
+<circle cx="128" cy="221" r="6" fill="#b8c7c5"/>
+<rect x="91" y="58" width="74" height="24" rx="8" fill="#14352b" opacity=".9"/>
+<text x="128" y="75" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#eaffdf">POCKET</text>
+<path d="M103 103h50M103 117h35" stroke="#eaffdf" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+</svg>
