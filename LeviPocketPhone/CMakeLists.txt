@@ -37,5 +37,6 @@ add_custom_target(levi_package
  COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/package/pocketphone"
  COMMAND ${CMAKE_COMMAND} -E copy "$<TARGET_FILE:levi_pocketphone>" "${CMAKE_CURRENT_BINARY_DIR}/package/pocketphone/liblevi_pocketphone.so"
  COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_BINARY_DIR}/manifest.json" "${CMAKE_CURRENT_BINARY_DIR}/package/pocketphone/manifest.json"
+ COMMAND ${CMAKE_COMMAND} -E copy "${CMAKE_CURRENT_SOURCE_DIR}/icon.svg" "${CMAKE_CURRENT_BINARY_DIR}/package/pocketphone/icon.svg"
  COMMAND ${CMAKE_COMMAND} -E chdir "${CMAKE_CURRENT_BINARY_DIR}/package" ${CMAKE_COMMAND} -E tar cf "${CMAKE_CURRENT_BINARY_DIR}/pocketphone-0.1.0-${CMAKE_ANDROID_ARCH_ABI}.levipack" --format=zip pocketphone
  DEPENDS levi_pocketphone VERBATIM)
