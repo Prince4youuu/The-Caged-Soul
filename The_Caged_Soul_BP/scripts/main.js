@@ -137,7 +137,7 @@ world.afterEvents.playerBreakBlock.subscribe(ev=>{
     msg(p,"§dThe first seal cracks. §fA fragment of memory has been released.");
     title(p,"MEMORY FRAGMENT","The first seal is broken.");
     sound(p,"random.levelup",1,0.7);
-    try { p.dimension.spawnItem(new (/** @type {any} */ (globalThis)).ItemStack("minecraft:amethyst_shard",1),{x:b.location.x,y:b.location.y,z:b.location.z}); } catch {}
+
   }
 });
 world.afterEvents.scriptEventReceive.subscribe(ev=>{
