@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.22)
+project(toncrits_makima_gui LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(NOT PRELOADER_ANDROID_ROOT OR NOT EXISTS "${PRELOADER_ANDROID_ROOT}/include/pl/Mod.hpp")
+  message(FATAL_ERROR "PRELOADER_ANDROID_ROOT must point to preloader-android")
+endif()
+
+add_library(toncrits_makima_gui SHARED src/main.cpp)
+target_include_directories(toncrits_makima_gui PRIVATE "${PRELOADER_ANDROID_ROOT}/include")
+target_compile_options(toncrits_makima_gui PRIVATE -Wall -Wextra -Wpedantic -fvisibility=hidden)
+find_library(ANDROID_LOG_LIB log)
+if(ANDROID_LOG_LIB)
+  target_link_libraries(toncrits_makima_gui PRIVATE "${ANDROID_LOG_LIB}")
+endif()

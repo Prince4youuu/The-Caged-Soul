@@ -1,0 +1,51 @@
+name: Build TonCrits Makima GUI Levipack
+on:
+  workflow_dispatch:
+  push:
+    branches: [ toncrits-makima-gui ]
+    paths:
+      - 'mods/TonCrits-Makima-GUI/**'
+      - '.github/workflows/build-makima-levipack.yml'
+
+jobs:
+  build-arm64:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Checkout LeviLauncher SDK source
+        uses: actions/checkout@v4
+        with:
+          repository: LiteLDev/LeviLauncher-Android
+          path: _levi
+          submodules: recursive
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: 28.2.13676358
+      - name: Configure ARM64 module
+        run: >-
+          cmake -S mods/TonCrits-Makima-GUI
+          -B build/makima
+          -G Ninja
+          -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK_HOME/build/cmake/android.toolchain.cmake
+          -DANDROID_ABI=arm64-v8a
+          -DANDROID_PLATFORM=android-24
+          -DCMAKE_BUILD_TYPE=Release
+          -DPRELOADER_ANDROID_ROOT=$GITHUB_WORKSPACE/_levi/app/src/main/cpp/preloader
+      - name: Compile native library
+        run: cmake --build build/makima --config Release
+      - name: Assemble levipack
+        run: |
+          mkdir -p dist/TonCrits-Makima-GUI
+          cp mods/TonCrits-Makima-GUI/manifest.json dist/TonCrits-Makima-GUI/
+          cp build/makima/libtoncrits_makima_gui.so dist/TonCrits-Makima-GUI/
+          cd dist
+          zip -r TonCrits-Makima-GUI-arm64.levipack TonCrits-Makima-GUI
+      - name: Upload installable package
+        uses: actions/upload-artifact@v4
+        with:
+          name: TonCrits-Makima-GUI-arm64-levipack
+          path: dist/TonCrits-Makima-GUI-arm64.levipack

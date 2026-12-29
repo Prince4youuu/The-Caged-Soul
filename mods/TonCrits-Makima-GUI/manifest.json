@@ -1,0 +1,8 @@
+{
+  "type": "preload-native",
+  "name": "TonCrits Makima GUI",
+  "author": "Prince4youuu",
+  "version": "0.1.0",
+  "entry": "libtoncrits_makima_gui.so",
+  "minecraft_versions": []
+}
