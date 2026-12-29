@@ -8,8 +8,13 @@ if(NOT PRELOADER_ANDROID_ROOT OR NOT EXISTS "${PRELOADER_ANDROID_ROOT}/include/p
   message(FATAL_ERROR "PRELOADER_ANDROID_ROOT must point to preloader-android")
 endif()
 
+if(NOT TARGET preloader)
+  add_subdirectory("${PRELOADER_ANDROID_ROOT}" "${CMAKE_BINARY_DIR}/_preloader_android")
+endif()
+
 add_library(toncrits_makima_gui SHARED src/main.cpp)
 target_include_directories(toncrits_makima_gui PRIVATE "${PRELOADER_ANDROID_ROOT}/include")
+target_link_libraries(toncrits_makima_gui PRIVATE preloader)
 target_compile_options(toncrits_makima_gui PRIVATE -Wall -Wextra -Wpedantic -fvisibility=hidden)
 find_library(ANDROID_LOG_LIB log)
 if(ANDROID_LOG_LIB)
