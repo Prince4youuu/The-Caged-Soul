@@ -20,3 +20,6 @@ they already perform those actions.
 Planned server entries: Swim.gg, NetherGames, The Hive and CubeCraft.
 The Makima visual direction is a slow, confident red-frock dance loop with
 red/black controls. Animation assets are not yet wired into an in-game renderer.
+
+
+Build pipeline note: Android NDK r28c is installed from Google's official archive to avoid SDK manager package-index failures.
