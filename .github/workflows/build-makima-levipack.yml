@@ -21,10 +21,13 @@ jobs:
           submodules: recursive
       - name: Install build tools
         run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - name: Setup Android NDK
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: 28.2.13676358
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android NDK
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "ndk;28.2.13676358"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
       - name: Configure ARM64 module
         run: >-
           cmake -S mods/TonCrits-Makima-GUI
