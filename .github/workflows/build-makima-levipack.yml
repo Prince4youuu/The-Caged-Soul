@@ -20,14 +20,12 @@ jobs:
           path: _levi
           submodules: recursive
       - name: Install build tools
-        run: sudo apt-get update && sudo apt-get install -y ninja-build
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Install Android NDK
+        run: sudo apt-get update && sudo apt-get install -y ninja-build unzip wget
+      - name: Install Android NDK directly
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "ndk;28.2.13676358"
-          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+          wget -q https://dl.google.com/android/repository/android-ndk-r28c-linux.zip -O "$RUNNER_TEMP/android-ndk.zip"
+          unzip -q "$RUNNER_TEMP/android-ndk.zip" -d "$RUNNER_TEMP"
+          echo "ANDROID_NDK_HOME=$RUNNER_TEMP/android-ndk-r28c" >> "$GITHUB_ENV"
       - name: Configure ARM64 module
         run: >-
           cmake -S mods/TonCrits-Makima-GUI
